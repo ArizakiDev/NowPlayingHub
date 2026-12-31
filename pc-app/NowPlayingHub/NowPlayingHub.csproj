@@ -8,7 +8,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>NowPlayingHub</RootNamespace>
     <AssemblyName>NowPlayingHub</AssemblyName>
-    <Version>2.2.0</Version>
+    <Version>2.2.1</Version>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>

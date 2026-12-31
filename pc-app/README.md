@@ -121,7 +121,7 @@ Le serveur web local a été **supprimé** (plus de port à gérer, plus de cont
 - **Avertissement** tant que le jeton par défaut `nowplaying` est utilisé.
 - **Vérification des mises à jour** du firmware au démarrage (si un dépôt est renseigné) : un point apparaît à côté de « firmware ».
 - **Version unique** : `2.0.0` dans le `.csproj` (avant : 1.2.0 dans le projet, 1.6 dans le README, 1.8.0 dans le firmware).
-- `build.bat` s'arrête avec un message si la compilation échoue ; l'exe est publié compressé et sans `.pdb`.
+- `build.bat` s'arrête avec un message si la compilation échoue ; l'exe est publié sans `.pdb` et sans compression (compressé, il pèse moins lourd sur le disque mais prend ~80 Mo de RAM en plus).
 - Nouvelles clés dans `config.json` : `CloseToTray`, `CheckUpdatesOnStart`. L'ancienne clé `Port` est ignorée.
 
 ## À savoir

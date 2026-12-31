@@ -11,7 +11,7 @@ public sealed class ShellViewModel : ObservableObject
     readonly FirmwareViewModel _firmware;
     PageViewModel _current;
     string _accentHex = "";
-    bool _windowVisible = true;
+    bool _windowVisible;
 
     public IReadOnlyList<PageViewModel> Pages { get; }
     public event Action? PageChanged;

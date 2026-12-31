@@ -17,7 +17,7 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - name: Publier l'appli PC
-        run: dotnet publish pc-app/NowPlayingHub/NowPlayingHub.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -o dist
+        run: dotnet publish pc-app/NowPlayingHub/NowPlayingHub.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -o dist
       - name: Archive
         run: Compress-Archive -Path dist/NowPlayingHub.exe -DestinationPath NowPlayingHub-win-x64.zip
       - uses: actions/upload-artifact@v4

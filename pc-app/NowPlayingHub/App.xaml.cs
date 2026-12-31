@@ -1,3 +1,4 @@
+using System.Runtime;
 using System.Windows;
 using System.Windows.Threading;
 
@@ -9,7 +10,10 @@ public partial class App : Application
     EventWaitHandle? _showEvent;
     AppServices? _svc;
     TrayIcon? _tray;
+    ShellViewModel? _shell;
     MainWindow? _win;
+    Rect? _bounds;
+    bool _maximized, _hintShown, _quitting;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -29,14 +33,13 @@ public partial class App : Application
         TaskScheduler.UnobservedTaskException += (s, a) => { Log.Write("TASK " + a.Exception); a.SetObserved(); };
         DispatcherUnhandledException += (s, a) => { Log.Write("UI " + a.Exception); a.Handled = true; };
 
+        // Rendu logiciel : Direct3D garde ~45 Mo de pilote graphique en mémoire, même fenêtre fermée.
+        System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
         ThemeManager.Apply(ThemeManager.SystemIsDark());
         _svc = new AppServices();
-        var shell = new ShellViewModel(_svc);
-        _win = new MainWindow { DataContext = shell };
-        _win.HideOnClose = () => _svc.Cfg.CloseToTray;
+        _shell = new ShellViewModel(_svc);
 
         _tray = new TrayIcon(_svc, ShowMain, Quit);
-        _win.FirstHide = () => _tray.Hint("Now Playing Hub reste actif dans la zone de notification.");
 
         var th = new Thread(() =>
         {
@@ -54,15 +57,64 @@ public partial class App : Application
 
     void ShowMain()
     {
-        if (_win == null) return;
-        if (!_win.IsVisible) _win.Show();
+        if (_quitting || _shell == null) return;
+        if (_win == null)
+        {
+            _win = new MainWindow { DataContext = _shell };
+            if (_bounds is Rect b)
+            {
+                _win.WindowStartupLocation = WindowStartupLocation.Manual;
+                _win.Left = b.Left; _win.Top = b.Top; _win.Width = b.Width; _win.Height = b.Height;
+                if (_maximized) _win.WindowState = WindowState.Maximized;
+            }
+            _win.Closing += OnWindowClosing;
+            _win.Closed += OnWindowClosed;
+            MainWindow = _win;
+            _win.Show();
+        }
         if (_win.WindowState == WindowState.Minimized) _win.WindowState = WindowState.Normal;
         _win.Activate();
     }
 
+    void OnWindowClosing(object? sender, System.ComponentModel.CancelEventArgs e)
+    {
+        if (_win == null) return;
+        // Valide le champ en cours d'édition (liaisons mises à jour à la perte du focus).
+        System.Windows.Input.FocusManager.SetFocusedElement(_win, null);
+        // RestoreBounds n'est plus lisible une fois la fenêtre détruite.
+        var b = _win.RestoreBounds;
+        _bounds = b.IsEmpty ? null : b;
+        _maximized = _win.WindowState == WindowState.Maximized;
+    }
+
+    // La fenêtre est détruite (et non masquée) : inutile de garder l'interface en mémoire dans la zone de notification.
+    void OnWindowClosed(object? sender, EventArgs e)
+    {
+        if (_win == null) return;
+        _win.Closed -= OnWindowClosed;
+        _win.DataContext = null;
+        _win = null;
+        if (_quitting) return;
+        if (_svc?.Cfg.CloseToTray != true) { Quit(); return; }
+
+        if (!_hintShown) { _hintShown = true; _tray?.Hint("Now Playing Hub reste actif dans la zone de notification."); }
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(FreeUiMemory));
+    }
+
+    void FreeUiMemory()
+    {
+        if (_win != null) return;
+        GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;
+        GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, true, true);
+        GC.WaitForPendingFinalizers();
+        GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, true, true);
+    }
+
     void Quit()
     {
-        if (_win != null) { _win.Quitting = true; _win.Close(); }
+        if (_quitting) return;
+        _quitting = true;
+        _win?.Close();
         Shutdown();
     }
 

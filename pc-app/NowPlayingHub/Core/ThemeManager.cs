@@ -23,6 +23,7 @@ public static class ThemeManager
     public static bool MicaActive { get; private set; }
 
     static Window? _window;
+    static bool _watching;
 
     public static bool SystemIsDark()
     {
@@ -69,10 +70,14 @@ public static class ThemeManager
     {
         _window = w;
         w.SourceInitialized += (s, e) => ApplyToWindow(initial: true);
+        w.Closed += (s, e) => { if (_window == w) { _window = null; MicaActive = false; } };
+        if (_watching) return;
+        _watching = true;
+        // Événement statique : un seul abonnement, qui ne doit pas retenir la fenêtre.
         SystemEvents.UserPreferenceChanged += (s, e) =>
         {
             if (e.Category != UserPreferenceCategory.General) return;
-            w.Dispatcher.BeginInvoke(new Action(() => { var d = SystemIsDark(); if (d != IsDark) Apply(d); }));
+            Application.Current?.Dispatcher.BeginInvoke(new Action(() => { var d = SystemIsDark(); if (d != IsDark) Apply(d); }));
         };
     }
 
