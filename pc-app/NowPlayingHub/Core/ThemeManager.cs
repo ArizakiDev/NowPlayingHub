@@ -38,6 +38,16 @@ public static class ThemeManager
     static void Set(string key, string hex) =>
         Application.Current.Resources[key] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
 
+    /// Dégradé diagonal : reflet en haut à gauche, comme une plaque de verre éclairée.
+    static void SetGlass(string key, params string[] hex)
+    {
+        var b = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 1) };
+        for (int i = 0; i < hex.Length; i++)
+            b.GradientStops.Add(new GradientStop((Color)ColorConverter.ConvertFromString(hex[i]), i / (double)(hex.Length - 1)));
+        b.Freeze();
+        Application.Current.Resources[key] = b;
+    }
+
     public static void Apply(bool dark)
     {
         IsDark = dark;
@@ -51,6 +61,10 @@ public static class ThemeManager
             Set("RailBrush", "#33FFFFFF");        Set("ThumbBrush", "#FF454545");
             Set("TextBrush", "#FFFFFF");          Set("DimBrush", "#C5FFFFFF");
             Set("OkBrush", "#6CCB5F");            Set("BadBrush", "#FF99A4");   Set("WarnBrush", "#FCE100");
+            Set("ScrimBrush", "#59101011");
+            Set("StrongBrush", "#F0F0F0");        Set("OnStrongBrush", "#141414");
+            SetGlass("GlassBrush", "#14FFFFFF", "#0FFFFFFF");
+            SetGlass("GlassEdgeBrush", "#2EFFFFFF", "#17FFFFFF");
         }
         else
         {
@@ -62,6 +76,10 @@ public static class ThemeManager
             Set("RailBrush", "#29000000");        Set("ThumbBrush", "#FFFFFFFF");
             Set("TextBrush", "#E4000000");        Set("DimBrush", "#9E000000");
             Set("OkBrush", "#0F7B0F");            Set("BadBrush", "#C42B1C");   Set("WarnBrush", "#9D5D00");
+            Set("ScrimBrush", "#80F5F5F5");
+            Set("StrongBrush", "#1F1F1F");        Set("OnStrongBrush", "#FFFFFF");
+            SetGlass("GlassBrush", "#BFFFFFFF", "#80FFFFFF", "#99FFFFFF");
+            SetGlass("GlassEdgeBrush", "#FFFFFFFF", "#59FFFFFF", "#B3FFFFFF");
         }
         ApplyToWindow();
     }

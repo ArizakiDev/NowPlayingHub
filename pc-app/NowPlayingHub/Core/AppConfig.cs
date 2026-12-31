@@ -31,7 +31,6 @@ public class AppConfig
     public string EspHost { get; set; } = "nowplaying.local";
     public string EspToken { get; set; } = "nowplaying";
     public string SelectedAppId { get; set; } = "";
-    public string GithubRepo { get; set; } = "";
     public int IntervalMs { get; set; } = 1000;
 
     public bool LyricsLrclib { get; set; } = true;
@@ -50,6 +49,10 @@ public class AppConfig
     public string Timezone { get; set; } = "CET-1CEST,M3.5.0,M10.5.0/3";
     public string NewsRssUrl { get; set; } = "https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr";
     public int NewsCount { get; set; } = 5;
+    /// Page affichée quand rien ne joue : 0 accueil, 1 serveur, 2 horloge, 3 ciel, 4 galerie.
+    public int StandbyPage { get; set; } = 0;
+    public int StandbyDelay { get; set; } = 20;
+    public string ServerAddress { get; set; } = "";
     public bool NightModeEnabled { get; set; } = true;
     public int NightModeStart { get; set; } = 22;
     public int NightModeEnd { get; set; } = 7;
@@ -101,6 +104,9 @@ public class AppConfig
         if (Math.Abs(Latitude) > 90 || Math.Abs(Longitude) > 180) { Latitude = 50.8466; Longitude = 4.3517; }
         IntervalMs = Math.Clamp(IntervalMs, 250, 5000);
         NewsCount = Math.Clamp(NewsCount, 1, 10);
+        StandbyPage = Math.Clamp(StandbyPage, 0, 4);
+        StandbyDelay = Math.Clamp(StandbyDelay, 5, 600);
+        ServerAddress ??= "";
         if (StatusPort < 1024 || StatusPort > 65535) StatusPort = 8123;
         Esp.Brightness = Math.Clamp(Esp.Brightness, 5, 100);
         Esp.ScrollSpeed = Math.Clamp(Esp.ScrollSpeed, 10, 150);

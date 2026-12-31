@@ -1,10 +1,8 @@
 #pragma once
+// Nettoie un texte UTF-8 : garde les lettres accentuees que la police sait afficher, simplifie le reste.
 #include <Arduino.h>
 
 namespace u8 {
-static const char LAT1[] =
-  "AAAAAAACEEEEIIII" "DNOOOOOxOUUUUYTs"
-  "aaaaaaaceeeeiiii" "dnooooo/ouuuuyty";
 static const char EXTA[] =
   "AaAaAaCcCcCcCcDd" "DdEeEeEeEeEeGgGg" "GgGgHhHhIiIiIiIi" "IiIiJjKkkLlLlLlL"
   "lLlNnNnNnnNnOoOo" "OoOoRrRrRrSsSsSs" "SsTtTtTtUuUuUuUu" "UuUuWwYyYZzZzZzs";
@@ -13,6 +11,9 @@ static const char EXTA[] =
 inline size_t cleanUTF8Into(const char* in, char* out, size_t cap) {
   if (!out || !cap) return 0;
   size_t o = 0;
+  auto put2 = [&](uint32_t c) {   // U+00A1..U+07FF tel quel, en 2 octets
+    if (o + 2 < cap) { out[o++] = (char)(0xC0 | (c >> 6)); out[o++] = (char)(0x80 | (c & 0x3F)); }
+  };
   auto put = [&](const char* s) {
     for (; *s && o + 1 < cap; s++) {
       if (*s == ' ' && (o == 0 || out[o - 1] == ' ')) continue;
@@ -42,12 +43,8 @@ inline size_t cleanUTF8Into(const char* in, char* out, size_t cap) {
     if (c < 0x20)                       put(" ");
     else if (c < 0x7F)                { b[0] = (char)c; put(b); }
     else if (c == 0xA0)                 put(" ");
-    else if (c == 0xC6)                 put("AE");
-    else if (c == 0xE6)                 put("ae");
-    else if (c == 0xDF)                 put("ss");
-    else if (c >= 0xC0 && c <= 0xFF)  { b[0] = u8::LAT1[c - 0xC0]; put(b); }
-    else if (c == 0x152)                put("OE");
-    else if (c == 0x153)                put("oe");
+    else if (c >= 0xC0 && c <= 0xFF)  put2(c);
+    else if (c == 0x152 || c == 0x153)  put2(c);
     else if (c >= 0x100 && c <= 0x17F){ b[0] = u8::EXTA[c - 0x100]; put(b); }
     else switch (c) {
       case 0xAB: case 0xBB: case 0x201C: case 0x201D: case 0x201E: case 0x201F: case 0x2033: put("\""); break;
@@ -55,10 +52,10 @@ inline size_t cleanUTF8Into(const char* in, char* out, size_t cap) {
       case 0x2010: case 0x2011: case 0x2012: case 0x2013: case 0x2014: case 0x2015: case 0x2212: put("-"); break;
       case 0x2026: put("..."); break;
       case 0x2022: case 0xB7: put("-"); break;
-      case 0xB0:   put("o");   break;
+      case 0xB0:   put2(c);    break;
       case 0x20AC: put("EUR"); break;
-      case 0xA3:   put("GBP"); break;
-      case 0xA9:   put("(c)"); break;
+      case 0xA3:   put2(c); break;
+      case 0xA9:   put2(c); break;
       case 0x2122: put("TM");  break;
       default: break;
     }

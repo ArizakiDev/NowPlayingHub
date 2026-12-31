@@ -4,6 +4,15 @@
       <TextBlock Text="Veille" Style="{StaticResource PageTitle}"/>
       <Border Style="{StaticResource Tile}">
         <StackPanel>
+          <TextBlock Text="Page de veille" Style="{StaticResource TileTitle}"/>
+          <TextBlock Text="Affichée sur la carte quand rien ne joue. La musique reprend l'écran dès qu'elle démarre." Style="{StaticResource Dim}" Margin="0,0,0,12"/>
+          <WrapPanel Margin="0,0,0,14"><RadioButton Style="{StaticResource Segment}" Content="Accueil" IsChecked="{Binding StandbyIsHome}"/><RadioButton Style="{StaticResource Segment}" Content="Serveur" IsChecked="{Binding StandbyIsServer}"/><RadioButton Style="{StaticResource Segment}" Content="Horloge" IsChecked="{Binding StandbyIsClock}"/><RadioButton Style="{StaticResource Segment}" Content="Soleil et lune" IsChecked="{Binding StandbyIsSky}"/><RadioButton Style="{StaticResource Segment}" Content="Galerie" IsChecked="{Binding StandbyIsGallery}"/></WrapPanel>
+          <HeaderedContentControl Style="{StaticResource Row}" Header="Afficher après" Tag="Temps passé sur l'accueil sans toucher l'écran."><StackPanel Orientation="Horizontal"><Slider Minimum="5" Maximum="300" TickFrequency="5" Value="{Binding StandbyDelay}"/><TextBlock Width="64" TextAlignment="Right" VerticalAlignment="Center" Style="{StaticResource Mono}" Text="{Binding StandbyDelay, StringFormat={}{0} s}"/></StackPanel></HeaderedContentControl>
+          <TextBlock Text="{Binding StandbyHint}" Style="{StaticResource Dim}"/>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Tile}">
+        <StackPanel>
           <TextBlock Text="Lieu" Style="{StaticResource TileTitle}"/>
           <TextBlock Text="Météo, lever et coucher du soleil sont calculés pour ce lieu." Style="{StaticResource Dim}" Margin="0,0,0,12"/>
           <TextBlock Text="Rechercher une ville" Style="{StaticResource Caption}"/>
@@ -61,6 +70,15 @@
           <TextBox Text="{Binding NewsRssUrl, UpdateSourceTrigger=LostFocus}" Margin="0,0,0,16"/>
           <HeaderedContentControl Style="{StaticResource Row}" Header="Nombre d'actualités"><StackPanel Orientation="Horizontal"><Slider Minimum="1" Maximum="10" Value="{Binding NewsCount}"/><TextBlock Width="64" TextAlignment="Right" VerticalAlignment="Center" Style="{StaticResource Mono}" Text="{Binding NewsCount, StringFormat={}{0}}"/></StackPanel></HeaderedContentControl>
           <TextBlock Text="{Binding NewsText}" Style="{StaticResource Dim}"/>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Tile}">
+        <StackPanel>
+          <TextBlock Text="Serveur domestique" Style="{StaticResource TileTitle}"/>
+          <TextBlock Text="Affiche l'état du serveur dans « Pages » sur la carte. L'appli lit son API d'état (port 8090) et la transmet : ce PC doit être allumé. Laisse vide pour masquer." TextWrapping="Wrap" Style="{StaticResource Dim}" Margin="0,0,0,12"/>
+          <TextBlock Text="Adresse du serveur" Style="{StaticResource Caption}"/>
+          <TextBox Text="{Binding ServerAddress, UpdateSourceTrigger=LostFocus}" FontFamily="{StaticResource MonoFont}"/>
+          <TextBlock Text="{Binding ServerText}" Style="{StaticResource Dim}" Margin="0,12,0,0"/>
         </StackPanel>
       </Border>
     </StackPanel>

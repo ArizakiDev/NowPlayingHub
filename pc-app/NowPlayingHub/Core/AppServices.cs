@@ -72,6 +72,7 @@ public sealed class AppServices : IDisposable
     public Updater Updater { get; }
     public IdleService Idle { get; }
     public SyncService Sync { get; }
+    public ServerService Server { get; }
     public SettingsCoordinator Settings { get; }
     public StatusTracker Tracker { get; }
     public StatusServer StatusWeb { get; }
@@ -84,6 +85,7 @@ public sealed class AppServices : IDisposable
         Updater = new Updater(Cfg, Esp);
         Idle = new IdleService(Cfg);
         Sync = new SyncService(Cfg, Media, Esp, Updater, Idle);
+        Server = new ServerService(Cfg, Esp, Sync);
         Settings = new SettingsCoordinator(Cfg, Esp, Idle, Sync);
         Tracker = new StatusTracker(Sync, Idle);
         StatusWeb = new StatusServer(Cfg, () => StatusJson.Build(Tracker.Snapshot(), Sync.Info, Sync.EspOnline));
@@ -92,6 +94,7 @@ public sealed class AppServices : IDisposable
     public void Start()
     {
         _ = Task.Run(() => Sync.RunAsync(_cts.Token));
+        _ = Task.Run(() => Server.RunAsync(_cts.Token));
         Tracker.Start();
         StatusWeb.Restart();
     }

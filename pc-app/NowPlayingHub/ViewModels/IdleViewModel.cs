@@ -106,6 +106,39 @@ public sealed class IdleViewModel : SettingsPage
 
     public int NewsCount { get => C.NewsCount; set => Edit(C.NewsCount, Math.Clamp(value, 1, 10), v => C.NewsCount = v, Push.Idle); }
 
+    void SetStandby(int page)
+    {
+        if (Edit(C.StandbyPage, page, v => C.StandbyPage = v, Push.Card, nameof(StandbyIsHome)))
+        { Raise(nameof(StandbyIsServer)); Raise(nameof(StandbyIsClock)); Raise(nameof(StandbyIsSky)); Raise(nameof(StandbyIsGallery)); Raise(nameof(StandbyHint)); }
+    }
+    public bool StandbyIsHome { get => C.StandbyPage == 0; set { if (value) SetStandby(0); } }
+    public bool StandbyIsServer { get => C.StandbyPage == 1; set { if (value) SetStandby(1); } }
+    public bool StandbyIsClock { get => C.StandbyPage == 2; set { if (value) SetStandby(2); } }
+    public bool StandbyIsSky { get => C.StandbyPage == 3; set { if (value) SetStandby(3); } }
+    public bool StandbyIsGallery { get => C.StandbyPage == 4; set { if (value) SetStandby(4); } }
+    public int StandbyDelay { get => C.StandbyDelay; set => Edit(C.StandbyDelay, Math.Clamp(value, 5, 300), v => C.StandbyDelay = v); }
+    public string StandbyHint => C.StandbyPage switch
+    {
+        1 when C.ServerAddress.Length == 0 => "Indique d'abord l'adresse de ton serveur ci-dessous.",
+        1 => "Si ce PC est éteint, la carte revient à l'accueil.",
+        4 => "Fait défiler les pochettes HD gardées sur la carte SD.",
+        _ => ""
+    };
+
+    string _serverText = "";
+    public string ServerText { get => _serverText; private set => Set(ref _serverText, value); }
+
+    public string ServerAddress
+    {
+        get => C.ServerAddress;
+        set
+        {
+            var a = (value ?? "").Trim();
+            if (a.Length > 0 && ServerService.ParseAddress(a) == null) { ServerText = "Adresse invalide (exemple : 192.168.1.50)."; Raise(); return; }
+            if (Edit(C.ServerAddress, a, v => C.ServerAddress = v, Push.None)) { ServerText = a.Length > 0 ? "Vérification…" : ""; S.Server.Refresh(); Raise(nameof(StandbyHint)); }
+        }
+    }
+
     async Task SearchAsync()
     {
         SearchInfo = "Recherche…";
@@ -144,6 +177,7 @@ public sealed class IdleViewModel : SettingsPage
         WeatherText = w == null
             ? "Météo : en attente du premier chargement…"
             : $"{w.Location} · {w.Temp.ToString("0.#", CultureInfo.InvariantCulture)} °C · {w.Description} · lever {w.Sunrise} / coucher {w.Sunset}";
+        ServerText = S.Server.StatusText;
         var n = S.Idle.NewsItems.Count;
         NewsText = n == 0 ? "Actualités : aucune pour l'instant." : $"{n} actualité(s) chargée(s) · « {S.Idle.Headlines[0]} »";
     }

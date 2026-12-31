@@ -10,19 +10,18 @@
       </Border>
       <Border Style="{StaticResource Tile}">
         <StackPanel>
-          <TextBlock Text="Mise à jour depuis GitHub" Style="{StaticResource TileTitle}"/>
-          <TextBlock Text="Dépôt (utilisateur/depot)" Style="{StaticResource Caption}"/>
-          <TextBox Text="{Binding GithubRepo, UpdateSourceTrigger=LostFocus}" Margin="0,0,0,16"/>
+          <TextBlock Text="Mises à jour officielles" Style="{StaticResource TileTitle}"/>
+          <TextBlock Style="{StaticResource Dim}" Margin="0,0,0,14"><Run Text="Source : github.com/"/><Run Text="{Binding OfficialRepo, Mode=OneWay}"/><Run Text=". L'empreinte du fichier est vérifiée avant l'installation."/></TextBlock>
           <HeaderedContentControl Style="{StaticResource Row}" Header="Vérifier au démarrage" Tag="Un point apparaît à côté de « Firmware » quand une nouvelle version existe."><CheckBox IsChecked="{Binding CheckUpdatesOnStart}"/></HeaderedContentControl>
           <StackPanel Orientation="Horizontal"><Button Content="Vérifier" Command="{Binding CheckCommand}" Margin="0,0,10,0"/><Button Content="Installer la dernière version" Style="{StaticResource AccentButton}" Command="{Binding InstallCommand}"/></StackPanel>
           <TextBlock Text="{Binding ResultText}" Style="{StaticResource Dim}" Margin="0,14,0,0"/>
           <TextBlock Text="{Binding Notes}" Style="{StaticResource Dim}" Margin="0,10,0,0"/>
         </StackPanel>
       </Border>
-      <Border Style="{StaticResource Tile}">
+      <Border Style="{StaticResource Tile}" AllowDrop="True" DragOver="File_DragOver" Drop="File_Drop">
         <StackPanel>
           <TextBlock Text="Depuis un fichier" Style="{StaticResource TileTitle}"/>
-          <TextBlock Text="Choisis un firmware.bin (firmware/.pio/build/cyd/firmware.bin)." Style="{StaticResource Dim}" Margin="0,0,0,12"/>
+          <TextBlock Text="Glisse ici un firmware .bin, d'où qu'il vienne, ou choisis-le. L'appli vérifie qu'il convient à la carte avant de l'envoyer." TextWrapping="Wrap" Style="{StaticResource Dim}" Margin="0,0,0,12"/>
           <Button Content="Choisir un fichier .bin…" Command="{Binding PickFileCommand}" HorizontalAlignment="Left"/>
         </StackPanel>
       </Border>

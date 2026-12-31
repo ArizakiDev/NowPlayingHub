@@ -18,14 +18,19 @@
   </Window.Resources>
 
   <Grid>
+    <Image Source="{Binding Ambient}" Stretch="Fill" RenderOptions.BitmapScalingMode="Linear" IsHitTestVisible="False"/>
+    <Border Background="{DynamicResource ScrimBrush}" IsHitTestVisible="False"/>
+  <Grid>
     <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="256"/>
+      <ColumnDefinition Width="272"/>
       <ColumnDefinition Width="*"/>
     </Grid.ColumnDefinitions>
 
+    <Border Margin="14,10,2,14" CornerRadius="20" BorderThickness="1"
+            Background="{DynamicResource GlassBrush}" BorderBrush="{DynamicResource GlassEdgeBrush}">
     <DockPanel>
       <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="22,18,16,18">
-        <Border Width="28" Height="28" CornerRadius="6" Background="{DynamicResource AccentBrush}">
+        <Border Width="28" Height="28" CornerRadius="9" Background="{DynamicResource AccentBrush}">
           <TextBlock Text="&#xE8D6;" FontFamily="{StaticResource IconFont}" FontSize="15" Foreground="{DynamicResource OnAccentBrush}"
                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Border>
@@ -35,7 +40,7 @@
         </StackPanel>
       </StackPanel>
 
-      <Border DockPanel.Dock="Bottom" Margin="8,8,8,12" Padding="14,10" CornerRadius="4" Background="{DynamicResource SubtleHoverBrush}">
+      <Border DockPanel.Dock="Bottom" Margin="10,8,10,10" Padding="14,11" CornerRadius="12" Background="{DynamicResource SubtleHoverBrush}">
         <StackPanel>
           <StackPanel Orientation="Horizontal">
             <Ellipse Style="{StaticResource OnlineDot}" Margin="0,0,10,0"/>
@@ -61,14 +66,13 @@
         </ListBox.ItemTemplate>
       </ListBox>
     </DockPanel>
+    </Border>
 
-    <Border Grid.Column="1" CornerRadius="8,0,0,0" BorderThickness="1,1,0,0" BorderBrush="{DynamicResource LineBrush}"
-            Background="{DynamicResource ContentBrush}">
-      <ContentControl x:Name="PageHost" Content="{Binding Current}" IsTabStop="False">
+    <ContentControl x:Name="PageHost" Grid.Column="1" Content="{Binding Current}" IsTabStop="False">
         <ContentControl.RenderTransform>
           <TranslateTransform x:Name="PageShift"/>
         </ContentControl.RenderTransform>
       </ContentControl>
-    </Border>
+  </Grid>
   </Grid>
 </Window>

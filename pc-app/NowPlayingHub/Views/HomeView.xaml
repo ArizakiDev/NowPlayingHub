@@ -20,25 +20,14 @@
       </Border>
 
       <Grid Margin="0,0,0,18">
-        <Border x:Name="HeroMask" CornerRadius="12" Background="{DynamicResource BgBrush}"/>
-        <Grid>
-          <Grid.OpacityMask><VisualBrush Visual="{Binding ElementName=HeroMask}"/></Grid.OpacityMask>
-          <Border Background="{DynamicResource BgBrush}"/>
-          <Border Background="{DynamicResource SurfaceBrush}"/>
-          <Grid ClipToBounds="True">
-            <Image Source="{Binding Cover}" Stretch="UniformToFill" Opacity="0.7" RenderOptions.BitmapScalingMode="LowQuality">
-              <Image.Effect><BlurEffect Radius="55" KernelType="Gaussian" RenderingBias="Performance"/></Image.Effect>
-            </Image>
-          </Grid>
-          <Border Background="{DynamicResource ContentBrush}" Opacity="0.62"/>
-        </Grid>
+        <Border CornerRadius="22" BorderThickness="1" Background="{DynamicResource GlassBrush}" BorderBrush="{DynamicResource GlassEdgeBrush}"/>
 
         <Grid Margin="26">
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-          <Border Width="220" Height="220" VerticalAlignment="Top" Background="{DynamicResource Surface2Brush}" CornerRadius="10">
+          <Border Width="220" Height="220" VerticalAlignment="Top" Background="{DynamicResource Surface2Brush}" CornerRadius="14">
             <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="8" Direction="270" Opacity="0.35" Color="Black"/></Border.Effect>
             <Grid>
-              <Grid.Clip><RectangleGeometry Rect="0,0,220,220" RadiusX="10" RadiusY="10"/></Grid.Clip>
+              <Grid.Clip><RectangleGeometry Rect="0,0,220,220" RadiusX="14" RadiusY="14"/></Grid.Clip>
               <TextBlock Text="&#x266A;" FontSize="88" HorizontalAlignment="Center" VerticalAlignment="Center"
                          Foreground="{DynamicResource RailBrush}"/>
               <Image Source="{Binding Cover}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -67,9 +56,9 @@
                   <Button Style="{StaticResource RoundButton}" Content="&#xE101;" Command="{Binding NextCommand}" VerticalAlignment="Center"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" ToolTip="Volume du PC">
-                  <Button Style="{StaticResource SmallRound}" Content="&#x2212;" Command="{Binding VolDownCommand}"/>
+                  <Button Style="{StaticResource SmallRound}" Content="&#xE738;" Command="{Binding VolDownCommand}"/>
                   <Button Style="{StaticResource SmallRound}" Content="&#xE74F;" Command="{Binding MuteCommand}"/>
-                  <Button Style="{StaticResource SmallRound}" Content="+" Command="{Binding VolUpCommand}" Margin="0"/>
+                  <Button Style="{StaticResource SmallRound}" Content="&#xE710;" Command="{Binding VolUpCommand}" Margin="0"/>
                 </StackPanel>
               </Grid>
 
@@ -103,7 +92,7 @@
             <TextBlock Text="{Binding ScreenLine}" Style="{StaticResource Dim}" Margin="0,6,0,0"/>
           </StackPanel>
         </Border>
-        <Border Style="{StaticResource Tile}" Padding="18,16">
+        <Border Style="{StaticResource Tile}" Margin="0" Padding="18,16">
           <StackPanel>
             <TextBlock Text="Source" Style="{StaticResource TileTitle}" Margin="0,0,0,10"/>
             <TextBlock Text="{Binding SourceState}" FontSize="18" FontWeight="SemiBold" FontFamily="{StaticResource LightFont}" TextTrimming="CharacterEllipsis"/>

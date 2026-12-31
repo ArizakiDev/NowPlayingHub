@@ -22,11 +22,7 @@ public sealed class FirmwareViewModel : SettingsPage
         PickFileCommand = new AsyncCommand(_ => PickFileAsync(), () => !IsBusy && S.Sync.EspOnline);
     }
 
-    public string GithubRepo
-    {
-        get => C.GithubRepo;
-        set { if (Edit(C.GithubRepo, (value ?? "").Trim(), v => C.GithubRepo = v, Push.None)) { _release = null; _autoChecked = false; ResultText = ""; Raise(nameof(CanInstall)); } }
-    }
+    public string OfficialRepo => Updater.OfficialRepo;
     public bool CheckUpdatesOnStart { get => C.CheckUpdatesOnStart; set => Edit(C.CheckUpdatesOnStart, value, v => C.CheckUpdatesOnStart = v, Push.None); }
 
     string _current = "—"; public string CurrentVersion { get => _current; private set => Set(ref _current, value); }
@@ -40,7 +36,7 @@ public sealed class FirmwareViewModel : SettingsPage
 
     public void BackgroundCheck()
     {
-        if (_autoChecked || !C.CheckUpdatesOnStart || !S.Sync.EspOnline || string.IsNullOrWhiteSpace(C.GithubRepo)) return;
+        if (_autoChecked || !C.CheckUpdatesOnStart || !S.Sync.EspOnline) return;
         _autoChecked = true;
         Fire(() => CheckAsync(false), "vérification du firmware");
     }
@@ -88,9 +84,19 @@ public sealed class FirmwareViewModel : SettingsPage
             CheckFileExists = true
         };
         if (dlg.ShowDialog() != true) return Task.CompletedTask;
-        if (!Dialogs.Confirm($"Installer « {System.IO.Path.GetFileName(dlg.FileName)} » sur la carte ?\nElle redémarrera à la fin de la mise à jour : ne la débranche pas."))
-            return Task.CompletedTask;
-        return S.Updater.FlashFileAsync(dlg.FileName);
+        return InstallFileAsync(dlg.FileName);
+    }
+
+    /// Fichier choisi ou déposé, quelle que soit sa provenance : contrôlé avant l'envoi, puis par la carte elle-même.
+    public async Task InstallFileAsync(string path)
+    {
+        if (IsBusy) return;
+        if (!S.Sync.EspOnline) { S.Updater.Status.Message = "Carte hors ligne : reconnecte-la avant d'installer un fichier."; OnTick(); return; }
+        if (!path.EndsWith(".bin", StringComparison.OrdinalIgnoreCase)) { S.Updater.Status.Message = "Il faut un fichier .bin."; OnTick(); return; }
+        if (!Dialogs.Confirm($"Installer « {System.IO.Path.GetFileName(path)} » sur la carte ?\n\nCe fichier ne vient pas des mises à jour officielles : installe-le seulement si tu fais confiance à sa source.\nLa carte redémarrera à la fin : ne la débranche pas."))
+            return;
+        await S.Updater.FlashFileAsync(path);
+        OnTick();
     }
 
     public override void OnShown() => OnTick();

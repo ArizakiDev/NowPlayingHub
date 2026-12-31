@@ -23,8 +23,9 @@ int wrap(const char* s, int maxW, WidthFn width, Line* out, int maxLines, bool* 
       while (j < len && s[j] == ' ') j++;
     }
     if (lastFit < 0) {
-      int k = i + 1;
-      while (k < len && width(s + i, k + 1 - i) <= maxW) k++;
+      auto next = [&](int p) { p++; while (p < len && ((uint8_t)s[p] & 0xC0) == 0x80) p++; return p; };   // jamais au milieu d'une lettre accentuee
+      int k = next(i);
+      while (k < len && width(s + i, next(k) - i) <= maxW) k = next(k);
       lastFit = k;
     }
     out[n].start = (uint16_t)i;

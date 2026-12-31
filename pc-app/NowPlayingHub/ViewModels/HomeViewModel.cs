@@ -77,7 +77,9 @@ public sealed class HomeViewModel : PageViewModel
     static string ScreenName(string s) => s switch
     {
         "play" => "Lecture", "cover" => "Pochette plein écran", "viz" => "Spectre audio", "lyrics" => "Paroles",
-        "idle" => "Horloge", "weather" => "Météo", "news" => "Actualités", "pc" => "Mon PC",
+        "idle" => "Accueil", "weather" => "Météo", "news" => "Actualités", "recent" => "Récents", "pages" => "Pages", "stats" => "Statistiques",
+        "calendar" => "Calendrier", "timer" => "Minuteur", "sky" => "Ciel", "server" => "Serveur", "gallery" => "Galerie", "clock" => "Horloge",
+        "calibration" => "Calibrage du tactile", "pc" => "Mon PC",
         "system" => "Système", "menu" => "Menu", "wifi" => "Configuration Wi-Fi", _ => "—"
     };
 

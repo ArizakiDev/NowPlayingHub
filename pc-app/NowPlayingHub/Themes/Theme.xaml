@@ -18,8 +18,13 @@
   <SolidColorBrush x:Key="OkBrush" Color="#6CCB5F"/>
   <SolidColorBrush x:Key="BadBrush" Color="#FF99A4"/>
   <SolidColorBrush x:Key="WarnBrush" Color="#FCE100"/>
+  <SolidColorBrush x:Key="ScrimBrush" Color="#99121218"/>
+  <SolidColorBrush x:Key="GlassBrush" Color="#1AFFFFFF"/>
+  <SolidColorBrush x:Key="GlassEdgeBrush" Color="#33FFFFFF"/>
   <SolidColorBrush x:Key="AccentBrush" Color="#FA2D48"/>
   <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="StrongBrush" Color="#F0F0F0"/>
+  <SolidColorBrush x:Key="OnStrongBrush" Color="#141414"/>
 
   <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
   <FontFamily x:Key="LightFont">Segoe UI Variable Display, Segoe UI</FontFamily>
@@ -56,12 +61,12 @@
   </Style>
 
   <Style x:Key="Tile" TargetType="Border">
-    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource GlassBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassEdgeBrush}"/>
     <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="CornerRadius" Value="8"/>
-    <Setter Property="Padding" Value="20,16"/>
-    <Setter Property="Margin" Value="0,0,0,10"/>
+    <Setter Property="CornerRadius" Value="18"/>
+    <Setter Property="Padding" Value="22,18"/>
+    <Setter Property="Margin" Value="0,0,0,12"/>
   </Style>
 
   <Style x:Key="Row" TargetType="HeaderedContentControl">
@@ -105,7 +110,7 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                  BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                  BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
           </Border>
           <ControlTemplate.Triggers>
@@ -126,13 +131,13 @@
   </Style>
 
   <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-    <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
-    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource StrongBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource OnStrongBrush}"/>
     <Setter Property="BorderThickness" Value="0"/>
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="Button">
-          <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+          <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </Border>
           <ControlTemplate.Triggers>
@@ -157,7 +162,7 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="Button">
-          <Border x:Name="Bd" CornerRadius="24" BorderThickness="1" BorderBrush="{DynamicResource LineBrush}" Background="{DynamicResource Surface2Brush}">
+          <Border x:Name="Bd" CornerRadius="24" BorderThickness="1" BorderBrush="{DynamicResource GlassEdgeBrush}" Background="{DynamicResource GlassBrush}">
             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </Border>
           <ControlTemplate.Triggers>
@@ -165,9 +170,9 @@
               <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlHoverBrush}"/>
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
-              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentBrush}"/>
-              <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
-              <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/>
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource StrongBrush}"/>
+              <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource StrongBrush}"/>
+              <Setter Property="Foreground" Value="{DynamicResource OnStrongBrush}"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -180,11 +185,11 @@
     <Setter Property="Height" Value="58"/>
     <Setter Property="FontSize" Value="22"/>
     <Setter Property="Margin" Value="0,0,12,0"/>
-    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource OnStrongBrush}"/>
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="Button">
-          <Border x:Name="Bd" CornerRadius="29" Background="{DynamicResource AccentBrush}">
+          <Border x:Name="Bd" CornerRadius="29" Background="{DynamicResource StrongBrush}">
             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </Border>
           <ControlTemplate.Triggers>
@@ -204,7 +209,7 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="Button">
-          <Border x:Name="Bd" CornerRadius="18" BorderThickness="1" BorderBrush="{DynamicResource LineBrush}" Background="{DynamicResource Surface2Brush}">
+          <Border x:Name="Bd" CornerRadius="18" BorderThickness="1" BorderBrush="{DynamicResource GlassEdgeBrush}" Background="{DynamicResource GlassBrush}">
             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </Border>
           <ControlTemplate.Triggers>
@@ -231,15 +236,15 @@
       <Setter.Value>
         <ControlTemplate TargetType="RadioButton">
           <Border x:Name="Bd" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
-                  CornerRadius="4" Padding="16,5,16,6" Margin="0,0,4,0" MinHeight="32">
+                  CornerRadius="10" Padding="16,5,16,6" Margin="0,0,6,0" MinHeight="32">
             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </Border>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlHoverBrush}"/></Trigger>
             <Trigger Property="IsChecked" Value="True">
-              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentBrush}"/>
-              <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
-              <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/>
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource StrongBrush}"/>
+              <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource StrongBrush}"/>
+              <Setter Property="Foreground" Value="{DynamicResource OnStrongBrush}"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -374,10 +379,10 @@
         <ControlTemplate TargetType="TextBox">
           <Grid>
             <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10">
               <ScrollViewer x:Name="PART_ContentHost" Padding="{TemplateBinding Padding}" Focusable="False"/>
             </Border>
-            <Border x:Name="Focus" Height="2" VerticalAlignment="Bottom" Margin="1,0,1,0" CornerRadius="0,0,4,4"
+            <Border x:Name="Focus" Height="2" VerticalAlignment="Bottom" Margin="10,0" CornerRadius="1"
                     Background="{DynamicResource AccentBrush}" Visibility="Collapsed"/>
           </Grid>
           <ControlTemplate.Triggers>
@@ -405,10 +410,10 @@
         <ControlTemplate TargetType="PasswordBox">
           <Grid>
             <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10">
               <ScrollViewer x:Name="PART_ContentHost" Padding="{TemplateBinding Padding}" Focusable="False" VerticalAlignment="Center"/>
             </Border>
-            <Border x:Name="Focus" Height="2" VerticalAlignment="Bottom" Margin="1,0,1,0" CornerRadius="0,0,4,4"
+            <Border x:Name="Focus" Height="2" VerticalAlignment="Bottom" Margin="10,0" CornerRadius="1"
                     Background="{DynamicResource AccentBrush}" Visibility="Collapsed"/>
           </Grid>
           <ControlTemplate.Triggers>
@@ -496,7 +501,7 @@
       <Setter.Value>
         <ControlTemplate TargetType="ListBoxItem">
           <Grid Margin="8,1" Background="Transparent">
-            <Border x:Name="Bd" CornerRadius="4" Background="Transparent" MinHeight="38"/>
+            <Border x:Name="Bd" CornerRadius="12" BorderThickness="1" BorderBrush="Transparent" Background="Transparent" MinHeight="40"/>
             <Border x:Name="Pill" Width="3" Height="16" CornerRadius="1.5" HorizontalAlignment="Left" VerticalAlignment="Center"
                     Margin="0,0,0,0" Background="{DynamicResource AccentBrush}" Visibility="Collapsed"/>
             <ContentPresenter Margin="14,0,10,0" VerticalAlignment="Center"/>
@@ -504,7 +509,8 @@
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource SubtleHoverBrush}"/></Trigger>
             <Trigger Property="IsSelected" Value="True">
-              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SubtleSelectBrush}"/>
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource GlassBrush}"/>
+              <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource GlassEdgeBrush}"/>
               <Setter TargetName="Pill" Property="Visibility" Value="Visible"/>
             </Trigger>
           </ControlTemplate.Triggers>

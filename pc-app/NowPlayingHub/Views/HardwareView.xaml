@@ -13,6 +13,14 @@
       </Border>
       <Border Style="{StaticResource Tile}">
         <StackPanel>
+          <TextBlock Text="Écran tactile" Style="{StaticResource TileTitle}"/>
+          <TextBlock Text="Si un appui tombe à côté, recalibre l'écran : quatre cibles à toucher. Tu peux aussi garder le doigt 2 s sur l'horloge de l'accueil." TextWrapping="Wrap" Style="{StaticResource Dim}" Margin="0,0,0,12"/>
+          <Button Content="Calibrer le tactile" Command="{Binding CalTouchCommand}" HorizontalAlignment="Left"/>
+          <TextBlock Text="{Binding TouchMessage}" Style="{StaticResource Dim}" Margin="0,12,0,0"/>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Tile}">
+        <StackPanel>
           <TextBlock Text="LED RGB" Style="{StaticResource TileTitle}"/>
           <TextBlock Text="Mode" Style="{StaticResource Caption}"/>
           <StackPanel Orientation="Horizontal" Margin="0,0,0,18"><RadioButton Style="{StaticResource Segment}" Content="Éteinte" IsChecked="{Binding LedIsOff}"/><RadioButton Style="{StaticResource Segment}" Content="Accent" IsChecked="{Binding LedIsAccent}"/><RadioButton Style="{StaticResource Segment}" Content="Pulsation" IsChecked="{Binding LedIsPulse}"/><RadioButton Style="{StaticResource Segment}" Content="Suit les basses" IsChecked="{Binding LedIsBass}"/></StackPanel>

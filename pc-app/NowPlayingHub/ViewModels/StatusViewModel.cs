@@ -37,7 +37,7 @@ public sealed class StatusViewModel : PageViewModel
         return b;
     }
     static readonly Brush COk = Hex("#3AA75B"), CDeg = Hex("#E0A100"), CWarn = Hex("#E8742C"), COut = Hex("#D64545"),
-                          CNone = Hex("#2C2C39"), CBannerNone = Hex("#4A4A5A");
+                          CNone = Hex("#33808090"), CBannerNone = Hex("#4A4A5A");
     static readonly Brush BannerOk = Hex("#2E9B55"), BannerDeg = Hex("#C98A12"), BannerOut = Hex("#C9423B");
 
     readonly AppServices _svc;

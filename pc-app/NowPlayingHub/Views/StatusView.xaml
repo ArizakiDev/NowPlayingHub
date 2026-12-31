@@ -2,7 +2,7 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto">
     <StackPanel Margin="36,24,36,36" MaxWidth="820" HorizontalAlignment="Left">
       <TextBlock Text="Statut" Style="{StaticResource PageTitle}"/>
-      <Border Background="{Binding BannerBrush}" CornerRadius="8" Padding="24,20" Margin="0,0,0,10">
+      <Border Background="{Binding BannerBrush}" CornerRadius="18" Padding="24,20" Margin="0,0,0,12">
         <TextBlock Text="{Binding BannerText}" FontSize="22" FontWeight="SemiBold" Foreground="White"/>
       </Border>
       <TextBlock Text="Disponibilité sur 30 jours · mesures toutes les 10 s tant que l'appli est ouverte (gris = pas de mesure, jamais compté comme une panne)." Style="{StaticResource Dim}" Margin="0,0,0,16"/>
@@ -26,7 +26,7 @@
                         <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                           <DataTemplate>
-                            <Border Height="30" Margin="1.5,0" Background="{Binding Brush}" ToolTip="{Binding Tip}"/>
+                            <Border Height="30" Margin="1.5,0" CornerRadius="3" Background="{Binding Brush}" ToolTip="{Binding Tip}"/>
                           </DataTemplate>
                         </ItemsControl.ItemTemplate>
                       </ItemsControl>
@@ -44,7 +44,7 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
-      <TextBlock Text="carte esp32" FontFamily="{StaticResource LightFont}" FontSize="28" Margin="0,12,0,12"/>
+      <TextBlock Text="Carte ESP32" FontFamily="{StaticResource LightFont}" FontSize="28" Margin="0,12,0,12"/>
       <ItemsControl ItemsSource="{Binding Sections}">
         <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
@@ -82,11 +82,11 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
-      <TextBlock Text="incidents récents" FontFamily="{StaticResource LightFont}" FontSize="28" Margin="0,12,0,12"/>
+      <TextBlock Text="Incidents récents" FontFamily="{StaticResource LightFont}" FontSize="28" Margin="0,12,0,12"/>
       <ItemsControl ItemsSource="{Binding Incidents}">
         <ItemsControl.ItemTemplate>
           <DataTemplate>
-            <Border Style="{StaticResource Tile}" Margin="0,0,0,8" Padding="18,12" BorderBrush="{Binding Brush}" BorderThickness="4,0,0,0">
+            <Border Style="{StaticResource Tile}" Margin="0,0,0,8" CornerRadius="10" Padding="18,12" BorderBrush="{Binding Brush}" BorderThickness="4,0,0,0">
               <StackPanel>
                 <TextBlock Text="{Binding Title}" FontSize="14"/>
                 <TextBlock Text="{Binding When}" Style="{StaticResource Dim}"/>

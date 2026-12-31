@@ -14,7 +14,9 @@ Matériel : **ESP32-2432S028R** (« Cheap Yellow Display », ILI9341 320×240, t
 - **Paroles à la milliseconde** (la carte change de ligne à l'instant exact), cache des paroles sur disque
 - **Historique d'écoute** local et statistiques (titres / artistes les plus écoutés) sur la page de statut
 - **Suivi automatique du lecteur qui joue** (option « Celui qui joue »), volume / muet dans le menu de la zone de notification
-- **Menu réglages sur la carte** (toucher le coin haut droit de l'accueil) : curseur de luminosité à glisser, interrupteurs mode nuit / luminosité auto, mode de la LED, signal Wi-Fi et IP, diagnostic, redémarrage avec confirmation
+- **Interface « verre »** sur la carte : fond sombre à peine teinté par la pochette, textes lissés avec accents
+- **Pages sur la carte** : météo, actualités, morceaux récents, statistiques d'écoute, calendrier, minuteur / chrono / focus, soleil et lune, galerie de pochettes, grande horloge, état du serveur domestique (adresse à indiquer dans la page Veille de l'appli) avec une fiche par projet. La page affichée en veille se choisit aussi dans l'appli. L'historique, les pochettes et les actualités sont gardés sur la carte SD
+- **Réglages depuis l'appli PC uniquement**, y compris le calibrage du tactile (page Matériel, ou doigt posé 2 s sur l'horloge de l'accueil)
 - **Panel web** pour tout configurer depuis le navigateur
 - **Mises à jour du firmware en Wi-Fi** (GitHub ou fichier `.bin`)
 
@@ -89,8 +91,8 @@ La page `http://nowplaying.local` affiche l'état de la carte (version, Wi-Fi, m
 
 Dans le panel, carte **Firmware de la carte** :
 
-- **Depuis GitHub** : renseigne `ArizakiDev/NowPlayingHub` dans *Connexion*. L'appli lit la dernière *release* et télécharge le premier fichier `.bin`.
-- **Depuis un fichier** : choisis un `firmware.bin` (`firmware/.pio/build/cyd/firmware.bin`).
+- **Mises à jour officielles** : l'appli lit la dernière *release* de `ArizakiDev/NowPlayingHub` (source fixe) et vérifie l'empreinte SHA-256 avant d'installer.
+- **Depuis un fichier** : glisse ou choisis un `firmware.bin`, d'où qu'il vienne. L'appli vérifie qu'il est prévu pour l'ESP32 ; n'installe que des fichiers de confiance.
 
 ### Publier une release
 
@@ -98,8 +100,8 @@ Le build **`release`** n'embarque aucun secret (ni Wi-Fi, ni jeton) : il est ré
 
 1. Monte `FW_VERSION` dans `firmware/include/settings.h`.
 2. `pio run -e release -d firmware`
-3. `git tag v1.10.0 && git push --tags` → la CI compile et attache `NowPlayingHub-win-x64.zip`.
-4. Sur la page de la release GitHub, ajoute `firmware/.pio/build/release/firmware.bin`. GitHub en calcule l'empreinte SHA-256, que l'appli vérifie avant d'installer.
+3. `git tag v1.10.0 && git push --tags` → la CI compile et attache `NowPlayingHub-win-x64.zip` et `firmware.bin`.
+4. GitHub calcule l'empreinte SHA-256, que l'appli vérifie avant d'installer.
 
 Le **tag doit correspondre à `FW_VERSION`** (avec ou sans le `v`), sinon l'appli compare mal les versions.
 

@@ -8,11 +8,13 @@ public sealed class HardwareViewModel : SettingsPage
     public AsyncCommand CalDarkCommand { get; }
     public AsyncCommand CalBrightCommand { get; }
     public AsyncCommand ClearSdCommand { get; }
+    public AsyncCommand CalTouchCommand { get; }
 
     public HardwareViewModel(AppServices s) : base(s)
     {
         CalDarkCommand = new AsyncCommand(_ => Calibrate("dark"), () => S.Sync.EspOnline);
         CalBrightCommand = new AsyncCommand(_ => Calibrate("bright"), () => S.Sync.EspOnline);
+        CalTouchCommand = new AsyncCommand(_ => CalibrateTouch(), () => S.Sync.EspOnline);
         ClearSdCommand = new AsyncCommand(_ => ClearSd(), () => S.Sync.EspOnline);
     }
 
@@ -46,6 +48,10 @@ public sealed class HardwareViewModel : SettingsPage
         bool ok = await S.Esp.CalibrateLdrAsync(which);
         Message = ok ? (which == "dark" ? "Niveau « sombre » enregistré." : "Niveau « clair » enregistré.") : "La carte n'a pas répondu.";
     }
+
+    string _touchMessage = ""; public string TouchMessage { get => _touchMessage; private set => Set(ref _touchMessage, value); }
+    async Task CalibrateTouch() =>
+        TouchMessage = await S.Esp.CalibrateTouchAsync() ? "Touche les 4 cibles affichées sur la carte." : "La carte n'a pas répondu (firmware 1.12 ou plus récent nécessaire).";
 
     async Task ClearSd()
     {

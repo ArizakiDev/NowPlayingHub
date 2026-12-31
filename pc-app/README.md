@@ -122,6 +122,7 @@ Le serveur web local a été **supprimé** (plus de port à gérer, plus de cont
 - **Vérification des mises à jour** du firmware au démarrage (si un dépôt est renseigné) : un point apparaît à côté de « firmware ».
 - **Version unique** : `2.0.0` dans le `.csproj` (avant : 1.2.0 dans le projet, 1.6 dans le README, 1.8.0 dans le firmware).
 - `build.bat` s'arrête avec un message si la compilation échoue ; l'exe est publié sans `.pdb` et sans compression (compressé, il pèse moins lourd sur le disque mais prend ~80 Mo de RAM en plus).
+- **Interface en verre (2.3)** : le fond reprend la pochette floutée (`Core/Ambient.cs`, calculée une fois par morceau) ; pinceaux `GlassBrush` / `GlassEdgeBrush` dans `ThemeManager.cs`, thèmes clair et sombre.
 - Nouvelles clés dans `config.json` : `CloseToTray`, `CheckUpdatesOnStart`. L'ancienne clé `Port` est ignorée.
 
 ## À savoir

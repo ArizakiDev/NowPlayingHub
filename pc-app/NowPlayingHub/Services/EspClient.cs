@@ -171,6 +171,8 @@ public class EspClient
 
     public Task<bool> CalibrateLdrAsync(string which) => PostJsonAsync("/api/config", new { ldrCal = which });
 
+    public Task<bool> PostServerAsync(object summary) => PostJsonAsync("/api/server", summary);
+    public Task<bool> CalibrateTouchAsync() => PostJsonAsync("/api/calibrate", new { });
     public Task<bool> ClearSdAsync() => PostJsonAsync("/api/sdclear", new { });
 
     public async Task<EspInfo?> GetInfoAsync()
@@ -194,6 +196,8 @@ public class EspClient
             nightBri = c.NightBrightness,
             dimMin = c.DimAfterMinutes,
             dimBri = c.DimBrightness,
+            standby = c.StandbyPage,
+            standbySec = c.StandbyDelay,
             autoBri = s.AutoBrightness,
             ledMode = s.LedMode,
             ledBri = s.LedBrightness,

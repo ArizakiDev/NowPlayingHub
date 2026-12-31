@@ -42,21 +42,21 @@ public class IdleService
 
     static readonly Dictionary<int, string> WmoCodes = new()
     {
-        {0,"Ciel degage"},{1,"Peu nuageux"},{2,"Partiellement nuageux"},{3,"Couvert"},
+        {0,"Ciel dégagé"},{1,"Peu nuageux"},{2,"Partiellement nuageux"},{3,"Couvert"},
         {45,"Brouillard"},{48,"Brouillard givrant"},
-        {51,"Bruine legere"},{53,"Bruine"},{55,"Bruine forte"},
-        {61,"Pluie legere"},{63,"Pluie"},{65,"Pluie forte"},
-        {71,"Neige legere"},{73,"Neige"},{75,"Neige forte"},{77,"Grains de neige"},
-        {80,"Averses legeres"},{81,"Averses"},{82,"Averses fortes"},
+        {51,"Bruine légère"},{53,"Bruine"},{55,"Bruine forte"},
+        {61,"Pluie légère"},{63,"Pluie"},{65,"Pluie forte"},
+        {71,"Neige légère"},{73,"Neige"},{75,"Neige forte"},{77,"Grains de neige"},
+        {80,"Averses légères"},{81,"Averses"},{82,"Averses fortes"},
         {85,"Averses de neige"},{86,"Averses de neige fortes"},
-        {95,"Orage"},{96,"Orage avec grele"},{99,"Orage avec grele forte"}
+        {95,"Orage"},{96,"Orage avec grêle"},{99,"Orage avec grêle forte"}
     };
 
     static string WmoDesc(int code)
     {
         if (WmoCodes.TryGetValue(code, out var d)) return d;
         var k = WmoCodes.Keys.Where(k => k <= code).OrderByDescending(k => k).FirstOrDefault();
-        return WmoCodes.TryGetValue(k, out var d2) ? d2 : "Meteo inconnue";
+        return WmoCodes.TryGetValue(k, out var d2) ? d2 : "Météo inconnue";
     }
 
     public IdleService(AppConfig cfg)

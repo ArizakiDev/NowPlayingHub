@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace NowPlayingHub;
 
@@ -14,6 +13,9 @@ public record ReleaseInfo(string? Tag, string? AssetUrl, string? Notes, string? 
 
 public class Updater
 {
+    /// Seule source des mises à jour officielles : volontairement non modifiable dans l'appli.
+    public const string OfficialRepo = "ArizakiDev/NowPlayingHub";
+    const string OfficialDownloads = "https://github.com/" + OfficialRepo + "/releases/download/";
     const int MaxFirmwareBytes = 4_000_000;
 
     readonly AppConfig _cfg;
@@ -30,12 +32,9 @@ public class Updater
 
     public async Task<ReleaseInfo> CheckLatestAsync()
     {
-        var repo = (_cfg.GithubRepo ?? "").Trim();
-        if (!Regex.IsMatch(repo, @"^[\w.-]+/[\w.-]+$"))
-            return new ReleaseInfo(null, null, null, "Dépôt GitHub invalide (format : utilisateur/depot).");
         try
         {
-            using var r = await _gh.GetAsync($"https://api.github.com/repos/{repo}/releases/latest");
+            using var r = await _gh.GetAsync($"https://api.github.com/repos/{OfficialRepo}/releases/latest");
             if (r.StatusCode == System.Net.HttpStatusCode.NotFound)
                 return new ReleaseInfo(null, null, null, "Aucune release trouvée sur ce dépôt.");
             if (!r.IsSuccessStatusCode)
@@ -94,13 +93,13 @@ public class Updater
         try
         {
             var u = new Uri(url);
-            bool trusted = u.Scheme == "https" &&
-                (u.Host == "github.com" || u.Host.EndsWith(".github.com") || u.Host.EndsWith(".githubusercontent.com"));
-            if (!trusted) { Status.Message = "URL refusée (hors GitHub)."; Status.Busy = false; return; }
+            if (!u.AbsoluteUri.StartsWith(OfficialDownloads, StringComparison.OrdinalIgnoreCase))
+            { Status.Message = "Adresse refusée : ce n'est pas le dépôt officiel."; Status.Busy = false; return; }
+            if (string.IsNullOrEmpty(sha256))
+            { Status.Message = "La release n'indique pas d'empreinte SHA-256 : mise à jour annulée."; Status.Busy = false; return; }
             fw = await _gh.GetByteArrayAsync(u);
             if (fw.Length > MaxFirmwareBytes) { Status.Message = "Fichier trop gros pour un firmware ESP32."; Status.Busy = false; return; }
-            if (!string.IsNullOrEmpty(sha256) &&
-                !Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(fw)).Equals(sha256, StringComparison.OrdinalIgnoreCase))
+            if (!Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(fw)).Equals(sha256, StringComparison.OrdinalIgnoreCase))
             {
                 Status.Message = "Empreinte SHA-256 différente de celle de la release : mise à jour annulée.";
                 Log.Write("OTA : " + Status.Message);
@@ -112,11 +111,24 @@ public class Updater
         await FlashBytesAsync(fw);
     }
 
+    /// Contrôle l'en-tête d'un fichier choisi par l'utilisateur. Null si c'est bien une application ESP32.
+    public static string? FirmwareProblem(ReadOnlySpan<byte> fw)
+    {
+        const string no = "Ce fichier n'est pas un firmware pour cette carte";
+        if (fw.Length < 100_000 || fw[0] != 0xE9) return no + ".";
+        if (fw[12] != 0 || fw[13] != 0) return no + " (prévu pour une autre puce que l'ESP32).";
+        if (fw[0x20] != 0x32 || fw[0x21] != 0x54 || fw[0x22] != 0xCD || fw[0x23] != 0xAB)
+            return no + " (image complète ou chargeur : il faut le fichier « firmware.bin »).";
+        return null;
+    }
+
     public Task FlashFileAsync(string path)
     {
         var fi = new FileInfo(path);
         if (!fi.Exists) { Status.Message = "Fichier introuvable."; return Task.CompletedTask; }
         if (fi.Length > MaxFirmwareBytes) { Status.Message = "Fichier trop gros pour un firmware ESP32."; return Task.CompletedTask; }
-        return FlashBytesAsync(File.ReadAllBytes(path));
+        var fw = File.ReadAllBytes(path);
+        if (FirmwareProblem(fw) is { } problem) { Status.Message = problem; return Task.CompletedTask; }
+        return FlashBytesAsync(fw);
     }
 }
