@@ -136,7 +136,3 @@ pc-app/     NowPlayingHub : appli C# / .NET 8 + panel web
 ## Licence
 
 MIT, voir [LICENSE](LICENSE).
-
-## Captures d'écran
-
-Ajoute tes photos dans `docs/` (ex. `docs/ecran-lecture.jpg`, `docs/ecran-veille.jpg`, `docs/panel.png`) puis référence-les ici avec `![Écran de lecture](docs/ecran-lecture.jpg)`.
